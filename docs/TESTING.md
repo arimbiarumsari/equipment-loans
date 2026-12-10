@@ -50,11 +50,11 @@ Run `./scripts/test-security.sh`, which prints the instance public IP, then run 
 | `18-budget-before.png`, `19-budget-after.png` | Learner Lab budget before and after the project |
 | `20-cleanup-done.png` | EC2 instances list empty / environment deleted after cleanup |
 
-## Results (fill in after running)
+## Results
 
-| Run date | Group | Result | Notes |
-|---|---|---|---|
-| | Functional | | |
-| | Persistence | | |
-| | Failure / recovery | | |
-| | Security | | |
+| Run date | Group | Result |
+|---|---|---|
+| 10-12-2026 | Functional | 17 passed, 0 failed |
+| 10-12-2026 | Persistence | PERSISTENCE OK |
+| 10-12-2026 | Failure / recovery | RECOVERY OK |
+| 10-12-2026 | Security | SECURITY CHECKS PASSED |
