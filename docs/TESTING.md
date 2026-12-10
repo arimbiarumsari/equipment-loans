@@ -46,9 +46,6 @@ Run `./scripts/test-security.sh`, which prints the instance public IP, then run 
 | `01` to `07` (already in the repo) | ECR repository, Cloud9 environment, EC2 instance, caller identity, image push |
 | `08-ecr-image-latest.png` | ECR console showing the pushed image tag `latest` |
 | `09-docker-ps.png` | `docker ps` showing `api` and `db` (healthy) |
-| `17-github-commits.png` | GitHub commit history |
-| `18-budget-before.png`, `19-budget-after.png` | Learner Lab budget before and after the project |
-| `20-cleanup-done.png` | EC2 instances list empty / environment deleted after cleanup |
 
 ## Results
 
