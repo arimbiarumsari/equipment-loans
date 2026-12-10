@@ -96,7 +96,7 @@ Local run without AWS: `cp .env.example .env && docker compose up -d --build` (l
 | Failure / recovery | `test-failure-recovery.sh` | API crash is auto-restarted; DB outage gives 503 and the API recovers with no data loss |
 | Security | `test-security.sh` | No secrets in Git, DB port not published, non-root container, injection and input validation |
 
-Test plan, expected results and screenshots are in [docs/TESTING.md](docs/TESTING.md). The demo video outline is in [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md).
+Test plan, expected results and screenshots are in [docs/TESTING.md](docs/TESTING.md).
 
 ## Security notes
 
@@ -105,19 +105,6 @@ Test plan, expected results and screenshots are in [docs/TESTING.md](docs/TESTIN
 - The API container runs as a non-root user; SQL is parameterised; input length and type are validated.
 - No static AWS keys: only temporary Learner Lab credentials, exported in the terminal and never committed.
 - `.env`, `.env.*` (except `.env.example`), `*.pem` and `*.save` are git-ignored.
-
-## Cost control
-
-Estimated usage is about 5 USD (t3.small for roughly 120 active hours, 20 GB EBS, ECR under 1 GB), about 12% of the 40 USD budget
-(ceiling 60%). Cloud9 auto-hibernates after 30 idle minutes. Budget screenshots before and after are in `docs/evidence/`.
-
-## Cleanup (after evidence and video are done)
-
-```bash
-./scripts/cleanup.sh        # removes containers, volume, local images, optionally the ECR repository
-```
-Then in the AWS Console: delete the Cloud9 environment (this terminates its EC2 instance), confirm there are no running or
-stopped instances, EBS volumes or Elastic IPs, that the `aws-cloud9-*` CloudFormation stack is gone, and finish with **End Lab**.
 
 ## Known limitations
 
