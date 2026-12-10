@@ -19,7 +19,7 @@ After changing the code, rebuild and push the image first: `./scripts/push-image
 | F2 | Functional | Missing field, invalid status, borrowed without borrower, unknown id | 400, 400, 400, 404 | same |
 | P1 | Persistence | `docker compose restart`, then list items | Test item still present | `11-persistence-test.png`, `logs/02-persistence.log` |
 | P2 | Persistence | `docker compose down` (containers deleted) then `up -d` | Test item still present, volume `pgdata` exists | same |
-| R1 | Recovery | `docker compose kill api` | Container restarted automatically, `/health` 200 again | `12-recovery-test.png`, `logs/03-failure-recovery.log` |
+| R1 | Recovery | kill -9 on the API container's main process (simulated crash) | Container restarted automatically, `/health` 200 again | `12-recovery-test.png`, `logs/03-failure-recovery.log` |
 | R2 | Recovery | `docker compose stop db`, then start it | API returns 503 while DB is down, recovers by itself, no data lost | same |
 | R3 | Recovery (manual) | Stop the EC2 instance in the console, start it again, reopen Cloud9, `docker ps` | Both containers come back (`restart: unless-stopped`) | `13-instance-restart.png` |
 | S1 | Security | No secrets in Git (working tree and history) | No `.env`, `.pem`, `.save`, AWS key patterns | `14-security-test.png`, `logs/04-security.log` |

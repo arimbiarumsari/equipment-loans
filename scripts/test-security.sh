@@ -28,8 +28,8 @@ echo; echo "--- 2. Network exposure on the host ---"
 docker ps --format 'table {{.Names}}\t{{.Ports}}'
 if ss -ltn 2>/dev/null | grep -q ':5432 '; then fail "PostgreSQL port 5432 is listening on the host"
 else pass "PostgreSQL port 5432 is NOT published on the host"; fi
-if docker compose port db 5432 2>/dev/null | grep -q .; then fail "db port mapping exists"
-else pass "docker compose reports no public mapping for db:5432"; fi
+if docker port "$(docker compose ps -q db)" 2>/dev/null | grep -q .; then fail "db has a published port mapping"
+else pass "docker reports no published port mapping for the db container"; fi
 if (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null; then fail "TCP connect to localhost:5432 succeeded"
 else pass "TCP connect to localhost:5432 is refused"; fi
 

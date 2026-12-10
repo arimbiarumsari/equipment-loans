@@ -20,8 +20,10 @@ wait_health 60 > /dev/null || { echo "FAIL  stack is not healthy before the test
 BEFORE=$(curl -s -m 5 "$BASE/equipment" | python3 -c 'import sys,json; print(len(json.load(sys.stdin)))')
 echo "Items in database before test: $BEFORE"
 
-echo; echo "--- Scenario A: API container crashes (docker compose kill api) ---"
-docker compose kill api
+echo; echo "--- Scenario A: API process crashes (SIGKILL on the container's main process) ---"
+echo "(docker kill/stop count as a MANUAL stop and disable the restart policy, so a real crash is simulated)"
+PID=$(docker inspect -f '{{.State.Pid}}' "$(docker compose ps -q api)")
+sudo kill -9 "$PID"
 echo "HTTP code right after the crash: $(code "$BASE/health")  (000 = no connection)"
 if SECS=$(wait_health 90); then
   result ok "api restarted automatically by 'restart: unless-stopped' in ${SECS}s"
