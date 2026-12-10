@@ -98,6 +98,14 @@ Local run without AWS: `cp .env.example .env && docker compose up -d --build` (l
 
 Test plan, expected results and screenshots are in [docs/TESTING.md](docs/TESTING.md).
 
+## Cleanup (after evidence and video are done)
+
+```bash
+./scripts/cleanup.sh        # removes containers, volume, local images, optionally the ECR repository
+```
+Then in the AWS Console: delete the Cloud9 environment (this terminates its EC2 instance), confirm there are no running or
+stopped instances, EBS volumes or Elastic IPs, that the `aws-cloud9-*` CloudFormation stack is gone, and finish with **End Lab**.
+
 ## Security notes
 
 - The database port is not published; only the `api` container reaches it through the Docker network.
