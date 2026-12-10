@@ -1,0 +1,31 @@
+=== Security test | 2026-12-10T12:33:46Z ===
+
+--- 1. Secrets are not in the repository ---
+PASS  no .env / .pem / .save files are tracked by git
+PASS  no AWS credential patterns in the working tree
+PASS  no AWS access key patterns in git history
+
+--- 2. Network exposure on the host ---
+NAMES                   PORTS
+equipment-loans-api-1   0.0.0.0:8080->8080/tcp, :::8080->8080/tcp
+equipment-loans-db-1    5432/tcp
+PASS  PostgreSQL port 5432 is NOT published on the host
+PASS  docker reports no published port mapping for the db container
+PASS  TCP connect to localhost:5432 is refused
+
+--- 3. Container hardening ---
+PASS  api container runs as non-root (uid 10001)
+
+--- 4. Injection and input validation ---
+PASS  SQL-injection string stored as plain text (HTTP 201)
+PASS  table 'equipment' still exists after injection attempt
+PASS  injection in URL path rejected (404)
+PASS  oversized input rejected (400)
+PASS  malformed JSON rejected (400)
+
+--- 5. Instance information for the external test (do this from your laptop) ---
+Instance public IP: 54.90.141.48
+From your laptop run:  curl -m 5 http://54.90.141.48:8080/health   (expected: timeout, port blocked by the Security Group)
+                       curl -m 5 http://54.90.141.48:5432          (expected: timeout / connection refused)
+
+=== Result: SECURITY CHECKS PASSED ===

@@ -1,0 +1,21 @@
+=== Functional test | target: http://localhost:8080 | 2026-12-10T12:33:24Z ===
+PASS  GET /health (got 200)
+      {"database":"connected","status":"ok"}
+PASS  POST /equipment (create) (got 201)
+      {"borrower":null,"category":"AV","created_at":"Thu, 10 Dec 2026 12:33:24 GMT","id":5,"name":"Proyektor Epson","status":"available"}
+PASS  GET /equipment (list) (got 200)
+PASS  GET /equipment/5 (detail) (got 200)
+PASS  new item status is 'available' (got available)
+PASS  PUT borrow item (got 200)
+PASS  status is now 'borrowed' (got borrowed)
+PASS  borrower is 'Budi' (got Budi)
+PASS  PUT return item (got 200)
+PASS  borrower cleared after return (got None)
+PASS  POST missing field -> 400 (got 400)
+PASS  PUT invalid status -> 400 (got 400)
+PASS  PUT borrowed without borrower -> 400 (got 400)
+PASS  GET unknown id -> 404 (got 404)
+PASS  DELETE item (got 204)
+PASS  GET after delete -> 404 (got 404)
+PASS  DELETE again -> 404 (got 404)
+=== Result: 17 passed, 0 failed ===

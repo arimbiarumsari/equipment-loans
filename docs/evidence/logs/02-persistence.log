@@ -1,0 +1,40 @@
+=== Persistence test | 2026-12-10T12:33:24Z ===
+Created test item: id=6 name=persist-1796906005
+PASS  item exists before restart
+
+--- Scenario 1: docker compose restart (containers restarted) ---
+ Container equipment-loans-db-1 Restarting 
+ Container equipment-loans-api-1 Restarting 
+ Container equipment-loans-db-1 Started 
+ Container equipment-loans-api-1 Started 
+PASS  item still present after restart
+
+--- Scenario 2: docker compose down + up (containers DELETED, volume kept) ---
+local     equipment-loans_pgdata
+ Container equipment-loans-api-1 Stopping 
+ Container equipment-loans-api-1 Stopped 
+ Container equipment-loans-api-1 Removing 
+ Container equipment-loans-api-1 Removed 
+ Container equipment-loans-db-1 Stopping 
+ Container equipment-loans-db-1 Stopped 
+ Container equipment-loans-db-1 Removing 
+ Container equipment-loans-db-1 Removed 
+ Network equipment-loans_default Removing 
+ Network equipment-loans_default Removed 
+containers after down:
+NAMES     STATUS
+ Network equipment-loans_default Creating 
+ Network equipment-loans_default Created 
+ Container equipment-loans-db-1 Creating 
+ Container equipment-loans-db-1 Created 
+ Container equipment-loans-api-1 Creating 
+ Container equipment-loans-api-1 Created 
+ Container equipment-loans-db-1 Starting 
+ Container equipment-loans-db-1 Started 
+ Container equipment-loans-db-1 Waiting 
+ Container equipment-loans-db-1 Healthy 
+ Container equipment-loans-api-1 Starting 
+ Container equipment-loans-api-1 Started 
+PASS  item still present after containers were re-created
+
+=== Result: PERSISTENCE OK ===

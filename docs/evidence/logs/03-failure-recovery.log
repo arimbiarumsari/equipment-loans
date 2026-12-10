@@ -1,0 +1,26 @@
+=== Failure / recovery test | 2026-12-10T12:33:37Z ===
+Items in database before test: 0
+
+--- Scenario A: API process crashes (SIGKILL on the container's main process) ---
+(docker kill/stop count as a MANUAL stop and disable the restart policy, so a real crash is simulated)
+HTTP code right after the crash: 000  (000 = no connection)
+PASS  api restarted automatically by 'restart: unless-stopped' in 2s
+restart count: 1
+
+--- Scenario B: database container stops (docker compose stop db) ---
+ Container equipment-loans-db-1 Stopping 
+ Container equipment-loans-db-1 Stopped 
+GET /health          -> 503 (expected 503)
+GET /equipment       -> 503 (expected 503)
+PASS  API degrades gracefully (503, no crash)
+ Container equipment-loans-db-1 Starting 
+ Container equipment-loans-db-1 Started 
+PASS  API healthy again 2s after the database came back
+Items in database after test: 0
+PASS  no data lost (0 = 0)
+
+NAME                    IMAGE                                                               COMMAND                  SERVICE   CREATED          STATUS                            PORTS
+equipment-loans-api-1   090481271011.dkr.ecr.us-east-1.amazonaws.com/equipment-api:latest   "gunicorn --bind 0.0…"   api       17 seconds ago   Up 7 seconds (health: starting)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+equipment-loans-db-1    postgres:16-alpine                                                  "docker-entrypoint.s…"   db        17 seconds ago   Up 2 seconds (health: starting)   5432/tcp
+
+=== Result: RECOVERY OK ===
