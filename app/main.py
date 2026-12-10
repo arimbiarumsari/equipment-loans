@@ -11,6 +11,16 @@ DATABASE_URL = os.environ.get(
     "DATABASE_URL", "postgresql://equipment:equipment@db:5432/equipment"
 )
 VALID_STATUS = {"available", "borrowed"}
+MAX_LEN = {"name": 100, "category": 50, "borrower": 100}
+
+
+def too_long(data):
+    """Return the first field that exceeds its column length, or None."""
+    for field, limit in MAX_LEN.items():
+        value = data.get(field)
+        if value is not None and (not isinstance(value, str) or len(value) > limit):
+            return field
+    return None
 
 
 def get_conn():
@@ -51,6 +61,11 @@ def query(sql, params=(), one=False):
             return (rows[0] if rows else None) if one else rows
 
 
+@app.errorhandler(psycopg2.OperationalError)
+def database_unavailable(_exc):
+    return jsonify(error="database unavailable"), 503
+
+
 @app.get("/health")
 def health():
     try:
@@ -65,6 +80,9 @@ def create_equipment():
     data = request.get_json(silent=True) or {}
     if not data.get("name") or not data.get("category"):
         return jsonify(error="'name' and 'category' are required"), 400
+    bad = too_long(data)
+    if bad:
+        return jsonify(error=f"'{bad}' must be a string within its length limit"), 400
     row = query(
         "INSERT INTO equipment (name, category) VALUES (%s, %s) RETURNING *",
         (data["name"], data["category"]),
@@ -92,6 +110,10 @@ def update_equipment(item_id):
     current = query("SELECT * FROM equipment WHERE id = %s", (item_id,), one=True)
     if not current:
         return jsonify(error="not found"), 404
+
+    bad = too_long(data)
+    if bad:
+        return jsonify(error=f"'{bad}' must be a string within its length limit"), 400
 
     name = data.get("name", current["name"])
     category = data.get("category", current["category"])

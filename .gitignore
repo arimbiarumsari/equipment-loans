@@ -1,5 +1,10 @@
 .env
-__pycache__/
+.env.*
+!.env.example
+*.save
+*.bak
 *.pem
+__pycache__/
 *.pyc
 .venv/
+docs/evidence/logs/*.tmp
